@@ -1,15 +1,20 @@
-@layer theme, base, components, utilities;
-@import "tailwindcss/theme.css" layer(theme);
-@import "tailwindcss/utilities.css" layer(utilities) important;
+@import "tailwindcss";
 
 @theme {
   --color-bradley-blue: #003366;
   --color-bradley-gold: #f5b800;
 }
 
-/* Pre-compiled toolkit so you can tweak common classes on the fly inside Edlio */
-@source inline("{p,px,py,pt,pb,m,mx,my,mt,mb,gap}-{0,1,2,3,4,5,6,8,10,12}");
+/* Edlio content is hosted remotely, so compile a reusable utility safelist. */
+@source inline("{sm:,md:,lg:,xl:,}container");
+@source inline("{block,inline-block,inline,flex,grid,hidden} {w,h}-{auto,full,screen}");
+@source inline("{max-w}-{sm,md,lg,xl,2xl,3xl,4xl,5xl,6xl,7xl,full}");
+@source inline("{p,px,py,pt,pb,pl,pr,m,mx,my,mt,mb,ml,mr,gap}-{0,1,2,3,4,5,6,8,10,12,16}");
 @source inline("{sm:,md:,lg:,}grid-cols-{1,2,3,4}");
-@source inline("{bg,text,border}-bradley-{blue,gold}");
-@source inline("rounded-{md,lg,xl,2xl,full} shadow-{sm,md,lg} font-sans");
-@source inline("grid flex block inline-block mx-auto border overflow-hidden");
+@source inline("items-{start,center,end,stretch} justify-{start,center,end,between}");
+@source inline("rounded-{none,sm,md,lg,xl,2xl,full} shadow-{none,sm,md,lg,xl}");
+@source inline("{overflow,overflow-x,overflow-y}-{auto,hidden,visible}");
+@source inline("text-{xs,sm,base,lg,xl,2xl,3xl} font-{normal,medium,semibold,bold} leading-{tight,normal,relaxed}");
+@source inline("text-{white,black,slate-500,slate-600,slate-700,slate-800,slate-900,bradley-blue,bradley-gold}");
+@source inline("bg-{white,transparent,slate-50,slate-100,slate-200,slate-800,bradley-blue,bradley-gold}");
+@source inline("border border-{0,2,4} border-{white,transparent,slate-200,slate-300,bradley-blue,bradley-gold}");
