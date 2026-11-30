@@ -1,7 +1,46 @@
-@import "tailwindcss/theme.css";
-@import "tailwindcss/utilities.css";
+/* 1. Theme tokens in a layer, 2. Shared page layout unlayered, 3. Utilities unlayered last */
+@import "tailwindcss/theme.css" layer(theme);
+@import "./components.css";
+@import "tailwindcss/utilities.css" source(none);
 
 @theme {
+  /* Brand colors */
   --color-bradley-blue: #003366;
   --color-bradley-gold: #f5b800;
+
+  /* Typography */
+  --font-bradley: Arial, Helvetica, sans-serif;
+  --text-bradley-lead: clamp(1rem, 4.2vw, 1.5rem);
+  --text-bradley-lead--line-height: 1.45;
+
+  /* Layout & fluid spacing */
+  --container-bradley: 980px;
+  --radius-bradley: 14px;
+  --spacing-bradley-pad: clamp(14px, 4vw, 24px);
+  --spacing-bradley-gap: clamp(12px, 3vw, 20px);
+  --spacing-bradley-logo: min(220px, 62vw);
 }
+
+/* Self-hosted reusable Tailwind utility bundle for Edlio */
+@source inline("{sm:,md:,lg:,xl:,}container");
+@source inline("{sm:,md:,lg:,}{block,inline-block,inline,flex,inline-flex,grid,hidden}");
+@source inline("box-{border,content}");
+@source inline("{static,relative,absolute,fixed,sticky} inset-0 {top,right,bottom,left}-0 z-{0,10,20,30,40,50}");
+@source inline("aspect-{auto,square,video}");
+@source inline("{sm:,md:,lg:,}{w,h}-{auto,full,screen,fit,0,4,6,8,10,12,16,20,24,28,32,40,48,56,64}");
+@source inline("{sm:,md:,lg:,}max-w-{xs,sm,md,lg,xl,2xl,3xl,4xl,5xl,6xl,7xl,full,none}");
+@source inline("{sm:,md:,lg:,}{p,px,py,pt,pb,pl,pr,m,mx,my,mt,mb,ml,mr,gap}-{0,1,2,3,4,5,6,8,10,12,16}");
+@source inline("{mx,ml,mr}-auto");
+@source inline("{sm:,md:,lg:,}{flex-row,flex-col,flex-wrap} flex-{1,auto,initial,none}");
+@source inline("{sm:,md:,lg:,}grid-cols-{1,2,3,4,6,12}");
+@source inline("items-{start,center,end,stretch} justify-{start,center,end,between,around}");
+@source inline("rounded-{none,sm,md,lg,xl,2xl,full} shadow-{none,sm,md,lg,xl}");
+@source inline("{overflow,overflow-x,overflow-y}-{auto,hidden,visible}");
+@source inline("object-{contain,cover,center}");
+@source inline("{sm:,md:,lg:,}text-{left,center,right}");
+@source inline("{sm:,md:,lg:,}text-{xs,sm,base,lg,xl,2xl,3xl,4xl}");
+@source inline("font-{normal,medium,semibold,bold} leading-{tight,normal,relaxed} uppercase tracking-{normal,wide,wider}");
+@source inline("{hover:,}text-{white,black,slate-100,slate-200,slate-300,slate-500,slate-600,slate-700,slate-800,slate-900,bradley-blue,bradley-gold}");
+@source inline("{hover:,}bg-{white,black,transparent,slate-50,slate-100,slate-200,slate-800,slate-900,bradley-blue,bradley-gold}");
+@source inline("border border-{solid,dashed,none} border-{0,2,4} border-{t,r,b,l}-{0,2,4} border-{white,transparent,slate-200,slate-300,bradley-blue,bradley-gold}");
+@source inline("transition duration-{150,200,300} {hover:,}opacity-{75,80,90,100}");

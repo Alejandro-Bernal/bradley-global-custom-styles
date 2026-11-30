@@ -1,0 +1,59 @@
+/* Shared outer shell for all themed pages */
+.bradley-page {
+  @apply w-full max-w-bradley mx-auto my-3 bg-white box-border border-2 border-solid border-bradley-blue rounded-bradley overflow-hidden font-bradley;
+}
+
+/* Scope border-box safely inside your card since Preflight is disabled */
+.bradley-page *,
+.bradley-page *::before,
+.bradley-page *::after {
+  box-sizing: border-box;
+}
+
+/* Branded page header */
+.bradley-header {
+  @apply bg-bradley-blue p-bradley-pad border-0 border-b-4 border-solid border-bradley-gold;
+}
+
+.bradley-hero {
+  @apply flex flex-wrap items-center justify-center gap-bradley-gap;
+}
+
+.bradley-logo {
+  @apply size-bradley-logo flex-none;
+}
+
+.bradley-logo > img {
+  @apply block size-full object-contain object-center;
+}
+
+.bradley-lead {
+  @apply m-0 text-slate-200 text-bradley-lead flex-[1_1_320px] max-w-[640px] text-left;
+}
+
+/* Standard content area for non-video pages (announcements, forms, cards) */
+.bradley-body {
+  @apply p-bradley-pad text-slate-800;
+}
+
+/* Full-bleed 16:9 media wrapper (video / slideshow embeds) */
+.bradley-media {
+  @apply w-full bg-black border-0 border-t-2 border-solid border-bradley-gold;
+}
+
+.bradley-video {
+  @apply relative w-full aspect-video min-h-60 bg-black overflow-hidden;
+}
+
+.bradley-video > iframe {
+  @apply absolute inset-0 size-full border-0 block;
+}
+
+/* Branded footer & link */
+.bradley-footer {
+  @apply bg-bradley-blue border-0 border-t-2 border-solid border-bradley-gold py-3 px-4 text-center;
+}
+
+.bradley-footer-link {
+  @apply inline-block text-white font-bold underline text-[15px]/[1.4] transition hover:text-bradley-gold;
+}
