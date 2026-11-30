@@ -1,6 +1,8 @@
-/* Shared outer shell for all themed pages */
+/* ==========================================================================
+   1. SHARED PAGE SHELL (Used across all themed pages)
+   ========================================================================== */
 .bradley-page {
-  @apply w-full max-w-bradley mx-auto my-3 bg-white box-border border-2 border-solid border-bradley-blue rounded-bradley overflow-hidden font-bradley;
+  @apply w-full max-w-bradley mx-auto my-3 bg-white box-border border-2 border-solid border-bradley-blue rounded-bradley overflow-hidden font-bradley text-slate-800 leading-normal;
 }
 
 /* Scope border-box safely inside your card since Preflight is disabled */
@@ -10,7 +12,39 @@
   box-sizing: border-box;
 }
 
-/* Branded page header */
+/* ADA: High-contrast keyboard focus rings on all interactive elements */
+.bradley-page a:focus-visible,
+.bradley-page button:focus-visible {
+  outline: 3px solid var(--color-bradley-blue);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.bradley-header a:focus-visible,
+.bradley-header button:focus-visible,
+.bradley-footer a:focus-visible,
+.bradley-footer button:focus-visible {
+  outline-color: var(--color-bradley-gold);
+}
+
+/* ADA: Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .bradley-page *,
+  .bradley-page *::before,
+  .bradley-page *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ADA: Screen-reader-only helper text */
+.bradley-sr-only {
+  @apply sr-only;
+}
+
+/* ==========================================================================
+   2. HEADER & HERO (Supports both logo+lead pages and title+subtitle pages)
+   ========================================================================== */
 .bradley-header {
   @apply bg-bradley-blue p-bradley-pad border-0 border-b-4 border-solid border-bradley-gold;
 }
@@ -31,12 +65,117 @@
   @apply m-0 text-slate-200 text-bradley-lead flex-[1_1_320px] max-w-[640px] text-left;
 }
 
-/* Standard content area for non-video pages (announcements, forms, cards) */
+.bradley-title {
+  @apply m-0 text-2xl sm:text-3xl font-bold text-white leading-tight;
+}
+
+.bradley-subtitle {
+  @apply m-0 mt-2 text-base text-slate-200 leading-relaxed max-w-[680px];
+}
+
+/* ==========================================================================
+   3. BODY & SECTIONS
+   ========================================================================== */
 .bradley-body {
   @apply p-bradley-pad text-slate-800;
 }
 
-/* Full-bleed 16:9 media wrapper (video / slideshow embeds) */
+.bradley-section + .bradley-section {
+  @apply mt-8;
+}
+
+.bradley-section-title {
+  @apply m-0 mb-4 pb-2 text-xl font-bold text-bradley-blue border-0 border-b-2 border-solid border-bradley-gold leading-snug;
+}
+
+/* ==========================================================================
+   4. RESPONSIVE GRID & REUSABLE CARDS
+   ========================================================================== */
+/* Auto-fits 1 to 3+ columns cleanly; min(100%, 240px) prevents mobile overflow */
+.bradley-grid {
+  display: grid;
+  gap: var(--spacing-bradley-gap);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+}
+
+/* Wider 2-column modifier for featured events, flyers, or news */
+.bradley-grid-wide {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+}
+
+.bradley-card {
+  @apply bg-white border border-solid border-slate-300 rounded-bradley-card overflow-hidden flex flex-col shadow-sm transition duration-200 hover:border-bradley-blue hover:shadow-md;
+}
+
+/* Top picture area (default 4:3 works well for general photos & flyers) */
+.bradley-card-media {
+  @apply w-full aspect-[4/3] bg-slate-200 overflow-hidden border-0 border-b-4 border-solid border-bradley-gold;
+}
+
+/* Modifier for staff headshots: square frame aligned to top so faces aren't cropped */
+.bradley-card-media-portrait {
+  @apply aspect-square;
+}
+
+.bradley-card-media > img {
+  @apply block size-full object-cover object-center;
+}
+
+.bradley-card-media-portrait > img {
+  @apply object-top;
+}
+
+/* Card content area */
+.bradley-card-body {
+  @apply p-4 flex flex-col gap-1.5 flex-1 min-w-0;
+  overflow-wrap: anywhere;
+}
+
+.bradley-card-title {
+  @apply m-0 text-lg font-bold text-bradley-blue leading-snug;
+}
+
+.bradley-card-meta {
+  @apply m-0 text-sm font-semibold text-slate-600 leading-snug;
+}
+
+.bradley-card-desc {
+  @apply m-0 mt-1 text-[0.9375rem] text-slate-700 leading-relaxed;
+}
+
+/* Pushes links/buttons neatly to the bottom of uneven cards */
+.bradley-card-actions {
+  @apply mt-auto pt-3 flex flex-wrap items-center gap-2;
+}
+
+/* Accessible card text link (44px tap target, always underlined, high-contrast hover) */
+.bradley-card-link {
+  @apply inline-flex items-center min-h-11 text-sm font-bold text-bradley-blue underline decoration-2 underline-offset-4 transition hover:text-bradley-blue-dark;
+}
+
+/* ==========================================================================
+   5. ACCESSIBLE BUTTONS (Base + Modifiers)
+   ========================================================================== */
+.bradley-btn {
+  @apply inline-flex items-center justify-center min-h-11 px-4 py-2 rounded-lg font-bold text-sm no-underline border-2 border-solid transition cursor-pointer;
+}
+
+.bradley-btn-primary {
+  @apply bg-bradley-blue text-white border-bradley-blue hover:bg-bradley-blue-dark hover:border-bradley-blue-dark;
+}
+
+/* Gold button with dark navy text (7.05:1 AAA contrast) */
+.bradley-btn-gold {
+  @apply bg-bradley-gold text-bradley-blue border-bradley-gold hover:bg-bradley-blue hover:text-white hover:border-bradley-blue;
+}
+
+.bradley-btn-outline {
+  @apply bg-white text-bradley-blue border-bradley-blue hover:bg-bradley-blue hover:text-white;
+}
+
+/* ==========================================================================
+   6. FULL-BLEED MEDIA & FOOTER (Existing live classes preserved)
+   ========================================================================== */
 .bradley-media {
   @apply w-full bg-black border-0 border-t-2 border-solid border-bradley-gold;
 }
@@ -49,11 +188,10 @@
   @apply absolute inset-0 size-full border-0 block;
 }
 
-/* Branded footer & link */
 .bradley-footer {
   @apply bg-bradley-blue border-0 border-t-2 border-solid border-bradley-gold py-3 px-4 text-center;
 }
 
 .bradley-footer-link {
-  @apply inline-block text-white font-bold underline text-[15px]/[1.4] transition hover:text-bradley-gold;
+  @apply inline-flex items-center justify-center min-h-11 px-2 text-white font-bold underline decoration-2 underline-offset-4 text-[15px]/[1.4] transition hover:text-bradley-gold;
 }
