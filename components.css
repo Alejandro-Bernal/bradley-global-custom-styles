@@ -84,8 +84,13 @@
   @apply mt-8;
 }
 
-.bradley-section-title {
-  @apply m-0 mb-4 pb-2 text-xl font-bold text-bradley-blue border-0 border-b-2 border-solid border-bradley-gold leading-snug;
+.bradley-page .bradley-section .bradley-section-title {
+  @apply mx-0! mt-0! mb-4! px-0! pt-0! pb-2! font-bradley! text-xl! font-bold! text-bradley-blue! border-0! border-b-2! border-solid! border-bradley-gold! leading-snug!;
+}
+
+/* Keeps a 16px gap below the gold line even if Edlio forces h2 { margin: 0 !important } */
+.bradley-page .bradley-section .bradley-section-title + .bradley-grid {
+  @apply mt-4!;
 }
 
 /* ==========================================================================
