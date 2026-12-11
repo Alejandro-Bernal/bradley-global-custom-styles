@@ -547,6 +547,23 @@
   align-items: center !important;
 }
 
+.bradley-page[aria-labelledby="principals-message"] .bradley-callout-stack {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1rem !important;
+}
+
+.bradley-page[aria-labelledby="principals-message"] .bradley-callout-stack > * {
+  margin: 0 !important;
+}
+
+.bradley-page[aria-labelledby="principals-message"] .bradley-callout-text,
+.bradley-page[aria-labelledby="principals-message"] .bradley-bullet-list > li {
+  font-size: 1.0625rem !important;
+  line-height: 1.6 !important;
+  font-style: normal !important;
+}
+
 @media (max-width: 768px) {
   .bradley-page[aria-labelledby="staff-page-title"] {
     margin: 0.5rem auto !important;
@@ -563,6 +580,11 @@
 
   .bradley-page[aria-labelledby="staff-page-title"] .bradley-callout-text,
   .bradley-page[aria-labelledby="staff-page-title"] .bradley-creed-line {
+    font-size: 1rem !important;
+  }
+
+  .bradley-page[aria-labelledby="principals-message"] .bradley-callout-text,
+  .bradley-page[aria-labelledby="principals-message"] .bradley-bullet-list > li {
     font-size: 1rem !important;
   }
 
