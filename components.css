@@ -424,3 +424,125 @@
 .bradley-creed-line-strong {
   @apply font-bold text-bradley-blue;
 }
+
+/* ==========================================================================
+   10. MISSION PAGE HARDENING (Edlio override protection + mobile)
+   ========================================================================== */
+.bradley-page[aria-labelledby="staff-page-title"] {
+  max-width: 100% !important;
+  margin: 0.75rem auto !important;
+}
+
+.bradley-page[aria-labelledby="staff-page-title"] .bradley-body {
+  padding: 1rem !important;
+}
+
+.bradley-page[aria-labelledby="staff-page-title"] .bradley-creed-header {
+  margin: 0 !important;
+  padding: 0.75rem 1rem !important;
+  line-height: 1.25 !important;
+}
+
+.bradley-page[aria-labelledby="staff-page-title"] .bradley-callout {
+  margin: 0.75rem 0 1rem !important;
+  padding: 1rem !important;
+}
+
+.bradley-page[aria-labelledby="staff-page-title"] .bradley-callout-text {
+  margin: 0 !important;
+  line-height: 1.6 !important;
+  overflow-wrap: anywhere !important;
+}
+
+.bradley-page[aria-labelledby="staff-page-title"] .bradley-creed-list {
+  margin: 0 !important;
+  padding: 0.75rem 1rem 1rem !important;
+  list-style: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0.5rem !important;
+}
+
+.bradley-page[aria-labelledby="staff-page-title"] .bradley-creed-line {
+  margin: 0 !important;
+  line-height: 1.6 !important;
+  overflow-wrap: anywhere !important;
+}
+
+.bradley-page[aria-labelledby="staff-page-title"] .bradley-grid-content {
+  display: grid !important;
+  grid-template-columns: minmax(170px, 240px) minmax(0, 1fr) !important;
+  gap: 0.75rem !important;
+  align-items: stretch !important;
+}
+
+.bradley-page[aria-labelledby="staff-page-title"] .bradley-card {
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+.bradley-page[aria-labelledby="staff-page-title"] .bradley-card-media,
+.bradley-page[aria-labelledby="staff-page-title"] .bradley-card-media > img {
+  width: 100% !important;
+  height: auto !important;
+}
+
+.bradley-page[aria-labelledby="staff-page-title"] .bradley-card-body {
+  padding: 0.875rem !important;
+  min-width: 0 !important;
+  overflow-wrap: anywhere !important;
+}
+
+.bradley-page[aria-labelledby="staff-page-title"] .bradley-card-title,
+.bradley-page[aria-labelledby="staff-page-title"] .bradley-card-meta {
+  margin: 0 !important;
+  overflow-wrap: anywhere !important;
+}
+
+.bradley-page[aria-labelledby="staff-page-title"] .bradley-card-link {
+  min-height: 44px !important;
+  align-items: center !important;
+}
+
+@media (max-width: 768px) {
+  .bradley-page[aria-labelledby="staff-page-title"] {
+    margin: 0.5rem auto !important;
+  }
+
+  .bradley-page[aria-labelledby="staff-page-title"] .bradley-body {
+    padding: 0.75rem !important;
+  }
+
+  .bradley-page[aria-labelledby="staff-page-title"] .bradley-creed-header {
+    font-size: 1.0625rem !important;
+    padding: 0.675rem 0.875rem !important;
+  }
+
+  .bradley-page[aria-labelledby="staff-page-title"] .bradley-callout-text,
+  .bradley-page[aria-labelledby="staff-page-title"] .bradley-creed-line {
+    font-size: 1rem !important;
+  }
+
+  .bradley-page[aria-labelledby="staff-page-title"] .bradley-grid-content {
+    grid-template-columns: 1fr !important;
+    gap: 0.75rem !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .bradley-page[aria-labelledby="staff-page-title"] .bradley-body {
+    padding: 0.625rem !important;
+  }
+
+  .bradley-page[aria-labelledby="staff-page-title"] .bradley-creed-header {
+    font-size: 1rem !important;
+    padding: 0.625rem 0.75rem !important;
+  }
+
+  .bradley-page[aria-labelledby="staff-page-title"] .bradley-callout,
+  .bradley-page[aria-labelledby="staff-page-title"] .bradley-card-body,
+  .bradley-page[aria-labelledby="staff-page-title"] .bradley-creed-list {
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+  }
+}
