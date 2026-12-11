@@ -116,6 +116,37 @@
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
 }
 
+/* Fixed 2-column content layout for image + long text callout blocks */
+.bradley-grid-content {
+  display: grid;
+  gap: 0.5rem;
+  align-items: stretch;
+  grid-template-columns: minmax(180px, 240px) minmax(0, 1fr);
+}
+
+.bradley-grid-content > .bradley-callout {
+  margin-bottom: 0;
+}
+
+.bradley-grid-content--image-right > .bradley-card {
+  order: 2;
+}
+
+.bradley-grid-content--image-right > .bradley-callout {
+  order: 1;
+}
+
+@media (max-width: 640px) {
+  .bradley-grid-content {
+    grid-template-columns: 1fr;
+  }
+
+  .bradley-grid-content--image-right > .bradley-card,
+  .bradley-grid-content--image-right > .bradley-callout {
+    order: initial;
+  }
+}
+
 .bradley-card {
   @apply bg-white border border-solid border-slate-300 rounded-bradley-card overflow-hidden flex flex-col shadow-sm transition duration-200 hover:border-bradley-blue hover:shadow-md;
 }
@@ -207,4 +238,189 @@
 
 .bradley-footer-link {
   @apply inline-flex items-center justify-center min-h-11 px-2 text-white font-bold underline decoration-2 underline-offset-4 text-[15px]/[1.4] transition hover:text-bradley-gold;
+}
+
+/* ==========================================================================
+   7. REUSABLE STATEMENT / CALLOUT COMPONENTS
+   ========================================================================== */
+.bradley-callout {
+  @apply bg-slate-50 rounded-bradley-card p-4 md:p-5 shadow-sm mb-6 md:mb-8;
+}
+
+.bradley-callout-title {
+  @apply m-0 mb-2 text-sm font-bold uppercase tracking-wide text-bradley-blue;
+}
+
+/* Ensure consistent spacing between any heading and the next block in callouts */
+.bradley-callout > :is(h1, h2, h3, h4, h5, h6) + * {
+  margin-top: 0.75rem;
+}
+
+.bradley-callout-text {
+  @apply m-0 text-lg leading-relaxed text-slate-800;
+}
+
+.bradley-emphasis {
+  @apply font-bold text-bradley-blue;
+}
+
+.bradley-emphasis-gold {
+  @apply inline-block px-2 py-0.5 rounded-md bg-bradley-gold text-bradley-blue font-bold;
+}
+
+/* ==========================================================================
+   8. REUSABLE TIMELINE COMPONENTS
+   ========================================================================== */
+.bradley-timeline {
+  position: relative;
+}
+
+.bradley-timeline-line {
+  position: absolute;
+  left: 1rem;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: #cbd5e1;
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.bradley-timeline-progress {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    var(--color-bradley-gold),
+    var(--color-bradley-blue)
+  );
+}
+
+.bradley-timeline-list {
+  @apply m-0 list-none flex flex-col gap-5 p-0;
+}
+
+.bradley-timeline-item {
+  position: relative;
+  padding-left: 2rem;
+}
+
+.bradley-timeline-marker {
+  position: absolute;
+  left: 1rem;
+  top: 1.75rem;
+  width: 1rem;
+  height: 1rem;
+  border: 3px solid var(--color-bradley-blue);
+  background: #fff;
+  border-radius: 9999px;
+  transform: translateX(-50%);
+  box-shadow: 0 0 0 4px #fff;
+}
+
+.bradley-timeline-year {
+  @apply m-0 text-xl font-bold text-bradley-blue leading-tight;
+}
+
+.bradley-timeline-card .bradley-card-body {
+  @apply gap-3;
+}
+
+.bradley-timeline-card .bradley-callout {
+  @apply mb-0;
+}
+
+.bradley-timeline-card .bradley-callout-text {
+  @apply text-base;
+}
+
+.bradley-timeline.is-enhanced .bradley-timeline-progress {
+  height: 0%;
+}
+
+.bradley-timeline.is-enhanced .bradley-timeline-item {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s ease;
+}
+
+.bradley-timeline.is-enhanced .bradley-timeline-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (min-width: 768px) {
+  .bradley-timeline-line {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .bradley-timeline-item {
+    width: 50%;
+    padding-left: 0;
+  }
+
+  .bradley-timeline-item::before {
+    content: "";
+    position: absolute;
+    top: 2rem;
+    width: 1.5rem;
+    border-top: 2px solid #cbd5e1;
+  }
+
+  .bradley-timeline-item:nth-child(odd) {
+    margin-right: 50%;
+    padding-right: 2rem;
+  }
+
+  .bradley-timeline-item:nth-child(odd)::before {
+    right: 0;
+  }
+
+  .bradley-timeline-item:nth-child(even) {
+    margin-left: 50%;
+    padding-left: 2rem;
+  }
+
+  .bradley-timeline-item:nth-child(even)::before {
+    left: 0;
+  }
+
+  .bradley-timeline-marker {
+    left: 100%;
+  }
+
+  .bradley-timeline-item:nth-child(even) .bradley-timeline-marker {
+    left: 0;
+  }
+}
+
+/* ==========================================================================
+   9. REUSABLE CREED COMPONENTS
+   ========================================================================== */
+.bradley-creed {
+  @apply bg-white;
+}
+
+.bradley-creed-header {
+  @apply m-0 text-bradley-blue text-lg font-bold leading-tight px-4 py-3 border-0 border-b-2 border-solid border-bradley-gold;
+}
+
+/* Ensure consistent spacing after creed headings before the next block */
+.bradley-creed > :is(h1, h2, h3, h4, h5, h6) + * {
+  margin-top: 0.75rem;
+}
+
+.bradley-creed-list {
+  @apply m-0 px-4 py-4 md:px-5 md:py-5 list-none flex flex-col gap-2;
+}
+
+.bradley-creed-line {
+  @apply m-0 text-base md:text-lg leading-relaxed text-slate-800;
+}
+
+.bradley-creed-line-strong {
+  @apply font-bold text-bradley-blue;
 }

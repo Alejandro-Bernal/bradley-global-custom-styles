@@ -17,3 +17,18 @@ That keeps you on built-in Tailwind utilities without relying on local file scan
 ```bash
 npm run build
 ```
+
+## Reusable components
+
+- Mission/callout block:
+  - `.bradley-callout`
+  - `.bradley-callout-title`
+  - `.bradley-callout-text`
+  - `.bradley-emphasis`
+  - `.bradley-emphasis-gold`
+- Creed block:
+  - `.bradley-creed`
+  - `.bradley-creed-header`
+  - `.bradley-creed-list` (stacked numbered lines, no bullets)
+  - `.bradley-creed-line`
+  - `.bradley-creed-line-strong`
