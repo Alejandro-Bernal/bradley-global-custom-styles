@@ -3,6 +3,12 @@
    ========================================================================== */
 .bradley-page {
   @apply w-full max-w-bradley mx-auto my-3 bg-white box-border border-2 border-solid border-bradley-blue rounded-bradley overflow-hidden font-bradley text-slate-800 leading-normal;
+  min-width: 0;
+}
+
+.bradley-page img {
+  max-width: 100%;
+  height: auto;
 }
 
 /* Scope border-box safely inside your card since Preflight is disabled */
@@ -136,7 +142,7 @@
   order: 1;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .bradley-grid-content {
     grid-template-columns: 1fr;
   }
@@ -257,7 +263,7 @@
 }
 
 .bradley-callout-text {
-  @apply m-0 text-lg leading-relaxed text-slate-800;
+  @apply m-0 text-base md:text-lg leading-relaxed text-slate-800;
 }
 
 .bradley-emphasis {
@@ -429,7 +435,9 @@
    10. MISSION PAGE HARDENING (Edlio override protection + mobile)
    ========================================================================== */
 .bradley-page[aria-labelledby="staff-page-title"] {
+  width: 100% !important;
   max-width: 100% !important;
+  min-width: 0 !important;
   margin: 0.75rem auto !important;
 }
 
@@ -474,6 +482,10 @@
   grid-template-columns: minmax(170px, 240px) minmax(0, 1fr) !important;
   gap: 0.75rem !important;
   align-items: stretch !important;
+}
+
+.bradley-page[aria-labelledby="staff-page-title"] .bradley-grid-content > * {
+  min-width: 0 !important;
 }
 
 .bradley-page[aria-labelledby="staff-page-title"] .bradley-card {
@@ -544,5 +556,14 @@
   .bradley-page[aria-labelledby="staff-page-title"] .bradley-creed-list {
     padding-left: 0.75rem !important;
     padding-right: 0.75rem !important;
+  }
+}
+
+@media (max-width: 360px) {
+  .bradley-page[aria-labelledby="staff-page-title"] .bradley-callout,
+  .bradley-page[aria-labelledby="staff-page-title"] .bradley-card-body,
+  .bradley-page[aria-labelledby="staff-page-title"] .bradley-creed-list {
+    padding-left: 0.625rem !important;
+    padding-right: 0.625rem !important;
   }
 }
