@@ -193,6 +193,14 @@
   @apply m-0 mt-1 text-[0.9375rem] text-slate-700 leading-relaxed;
 }
 
+.bradley-card-contact {
+  @apply mt-auto pt-3 flex flex-col gap-1;
+}
+
+.bradley-card-contact .bradley-card-desc {
+  @apply mt-0;
+}
+
 /* Pushes links/buttons neatly to the bottom of uneven cards */
 .bradley-card-actions {
   @apply mt-auto pt-3 flex flex-wrap items-center gap-2;
@@ -264,6 +272,14 @@
 
 .bradley-callout-text {
   @apply m-0 text-base md:text-lg leading-relaxed text-slate-800;
+}
+
+.bradley-callout-stack > * + * {
+  margin-top: 1rem;
+}
+
+.bradley-callout-signoff {
+  @apply pt-1 font-semibold text-bradley-blue;
 }
 
 .bradley-emphasis {
@@ -431,6 +447,14 @@
   @apply font-bold text-bradley-blue;
 }
 
+.bradley-bullet-list {
+  @apply m-0 pl-6 list-disc flex flex-col gap-2;
+}
+
+.bradley-bullet-list > li {
+  @apply text-base md:text-lg leading-relaxed text-slate-800;
+}
+
 /* ==========================================================================
    10. MISSION PAGE HARDENING (Edlio override protection + mobile)
    ========================================================================== */
@@ -554,6 +578,9 @@
 
   .bradley-page[aria-labelledby="staff-page-title"]
     .bradley-grid-content
+    > .bradley-card,
+  .bradley-page[aria-labelledby="principals-message"]
+    .bradley-grid-content
     > .bradley-card {
     max-width: 19rem !important;
     justify-self: center;
@@ -571,6 +598,9 @@
   }
 
   .bradley-page[aria-labelledby="staff-page-title"]
+    .bradley-grid-content
+    > .bradley-card,
+  .bradley-page[aria-labelledby="principals-message"]
     .bradley-grid-content
     > .bradley-card {
     max-width: 18rem !important;
