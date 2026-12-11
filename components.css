@@ -488,6 +488,13 @@
   min-width: 0 !important;
 }
 
+.bradley-page[aria-labelledby="staff-page-title"]
+  .bradley-grid-content
+  > .bradley-callout {
+  margin: 0 !important;
+  height: 100%;
+}
+
 .bradley-page[aria-labelledby="staff-page-title"] .bradley-card {
   width: 100% !important;
   min-width: 0 !important;
@@ -539,6 +546,18 @@
     grid-template-columns: 1fr !important;
     gap: 0.75rem !important;
   }
+
+  .bradley-page[aria-labelledby="staff-page-title"] .bradley-grid > .bradley-card {
+    max-width: 17.5rem !important;
+    justify-self: center;
+  }
+
+  .bradley-page[aria-labelledby="staff-page-title"]
+    .bradley-grid-content
+    > .bradley-card {
+    max-width: 19rem !important;
+    justify-self: center;
+  }
 }
 
 @media (max-width: 480px) {
@@ -549,6 +568,16 @@
   .bradley-page[aria-labelledby="staff-page-title"] .bradley-creed-header {
     font-size: 1rem !important;
     padding: 0.625rem 0.75rem !important;
+  }
+
+  .bradley-page[aria-labelledby="staff-page-title"]
+    .bradley-grid-content
+    > .bradley-card {
+    max-width: 18rem !important;
+  }
+
+  .bradley-page[aria-labelledby="staff-page-title"] .bradley-grid > .bradley-card {
+    max-width: 16.5rem !important;
   }
 
   .bradley-page[aria-labelledby="staff-page-title"] .bradley-callout,
