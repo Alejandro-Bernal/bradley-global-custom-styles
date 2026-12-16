@@ -43,6 +43,19 @@
   }
 }
 
+/* Remove underline on links (beats Edlio defaults + .bradley-card-link) */
+.bradley-page a.bradley-no-underline,
+.bradley-page a.bradley-no-underline:link,
+.bradley-page a.bradley-no-underline:visited {
+  text-decoration: none !important;
+}
+
+/* Optional: keep underline on hover/focus for ADA accessibility */
+.bradley-page a.bradley-no-underline:hover,
+.bradley-page a.bradley-no-underline:focus-visible {
+  text-decoration: underline !important;
+}
+
 /* ADA: Screen-reader-only helper text */
 .bradley-sr-only {
   @apply sr-only;
@@ -142,6 +155,48 @@
   order: 1;
 }
 
+/* Reusable media + text row with optional image-right layout */
+.bradley-grid-media {
+  display: grid;
+  gap: 0.5rem;
+  align-items: stretch;
+  grid-template-columns: minmax(160px, 220px) minmax(0, 1fr);
+}
+
+.bradley-grid-media > .bradley-callout {
+  margin-bottom: 0;
+}
+
+.bradley-grid-media > .bradley-card {
+  width: 100%;
+  max-width: 220px;
+}
+
+.bradley-grid-media-featured {
+  grid-template-columns: minmax(190px, 280px) minmax(0, 1fr);
+}
+
+.bradley-grid-media-featured > .bradley-card {
+  max-width: 280px;
+}
+
+.bradley-grid-media--image-right {
+  grid-template-columns: minmax(0, 1fr) minmax(160px, 220px);
+}
+
+.bradley-grid-media-featured.bradley-grid-media--image-right {
+  grid-template-columns: minmax(0, 1fr) minmax(190px, 280px);
+}
+
+.bradley-grid-media--image-right > .bradley-card {
+  justify-self: end;
+  order: 2;
+}
+
+.bradley-grid-media--image-right > .bradley-callout {
+  order: 1;
+}
+
 @media (max-width: 768px) {
   .bradley-grid-content {
     grid-template-columns: 1fr;
@@ -149,6 +204,46 @@
 
   .bradley-grid-content--image-right > .bradley-card,
   .bradley-grid-content--image-right > .bradley-callout {
+    order: initial;
+  }
+
+  .bradley-grid-media,
+  .bradley-grid-media--image-right {
+    grid-template-columns: 1fr;
+  }
+
+  .bradley-grid-media-featured,
+  .bradley-grid-media-featured.bradley-grid-media--image-right {
+    grid-template-columns: 1fr;
+  }
+
+  .bradley-grid-media > .bradley-card,
+  .bradley-grid-media-featured > .bradley-card {
+    max-width: 100%;
+  }
+
+  .bradley-magnet-eagle-card {
+    max-width: 230px !important;
+    justify-self: center;
+  }
+
+  .bradley-coordinator-card {
+    max-width: 220px !important;
+    justify-self: center;
+  }
+
+  .bradley-magnet-row-apple > .bradley-card {
+    order: 1 !important;
+    justify-self: center;
+    max-width: 210px !important;
+  }
+
+  .bradley-magnet-row-apple > .bradley-callout {
+    order: 2 !important;
+  }
+
+  .bradley-grid-media--image-right > .bradley-card,
+  .bradley-grid-media--image-right > .bradley-callout {
     order: initial;
   }
 }
@@ -171,8 +266,72 @@
   @apply block size-full object-cover object-center;
 }
 
+.bradley-card-media-logo {
+  @apply bg-white aspect-[4/3];
+}
+
+.bradley-card-media-plain {
+  @apply border-0;
+}
+
+.bradley-card-media-logo > img {
+  @apply block size-full object-contain object-center p-1;
+}
+
+.bradley-card-media-logo-prominent > img {
+  @apply p-0;
+  transform: scale(1.08);
+  transform-origin: center;
+}
+
+.bradley-card-media-picture {
+  @apply aspect-[4/3] bg-slate-200;
+}
+
+.bradley-card-media-picture > img {
+  @apply block size-full object-cover object-center;
+}
+
 .bradley-card-media-portrait > img {
   @apply object-top;
+}
+
+.bradley-unified-callout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1rem;
+  align-items: center;
+}
+
+.bradley-unified-media {
+  width: 100%;
+  max-width: 500px;
+}
+
+.bradley-unified-logo {
+  display: block;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto;
+  object-fit: contain;
+}
+
+@media (max-width: 768px) {
+  .bradley-unified-callout {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .bradley-unified-media {
+    max-width: 320px;
+  }
+}
+
+@media (min-width: 768px) {
+  .bradley-unified-callout {
+    display: flex;
+    justify-content: center;
+  }
 }
 
 /* Card content area */
