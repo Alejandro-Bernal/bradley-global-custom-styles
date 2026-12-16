@@ -807,3 +807,149 @@
     padding-right: 0.625rem !important;
   }
 }
+
+/* ==========================================================================
+11. ENROLLMENT / CONTENT CARD HARDENING & ALIGNMENT (Edlio Override Protection)
+   ========================================================================== */
+
+/* 1. Ms. Gomez Coordinator Row: stretch callout to match photo height & pin button bottom-left */
+.bradley-page .bradley-coordinator-row {
+  align-items: stretch !important;
+}
+
+.bradley-page .bradley-callout-stack {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  margin-bottom: 0 !important;
+  padding: 1.25rem !important;
+}
+
+.bradley-page .bradley-callout-stack .bradley-callout-text {
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: left !important;
+  line-height: 1.6 !important;
+}
+
+.bradley-page .bradley-callout-stack .bradley-card-actions {
+  margin-top: auto !important;
+  padding-top: 1.25rem !important;
+  display: flex !important;
+  justify-content: flex-start !important;
+  align-items: center !important;
+  width: 100% !important;
+}
+
+/* 2. Hardened Card Header & Body Padding (beats Edlio h3 / div resets) */
+.bradley-page .bradley-creed-header {
+  margin: 0 !important;
+  padding: 0.875rem 1.25rem !important;
+  line-height: 1.3 !important;
+  text-align: left !important;
+}
+
+.bradley-page .bradley-card-body {
+  padding: 1.25rem !important;
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 auto !important;
+}
+
+/* 3. Hardened Paragraph & Bullet List Spacing */
+.bradley-page .bradley-card-desc {
+  margin: 0 0 1rem 0 !important;
+  padding: 0 !important;
+  line-height: 1.6 !important;
+}
+
+.bradley-page .bradley-bullet-list {
+  margin: 0 0 1rem 0 !important;
+  padding: 0 0 0 1.5rem !important;
+  list-style-type: disc !important;
+  list-style-position: outside !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0.625rem !important;
+}
+
+.bradley-page .bradley-bullet-list > li {
+  margin: 0 !important;
+  padding: 0 0 0 0.25rem !important;
+  line-height: 1.6 !important;
+}
+
+/* 4. Required Documents (English & Spanish): Justified text, matched list size, centered buttons ONLY */
+.bradley-page .bradley-card--justified .bradley-card-desc,
+.bradley-page .bradley-card--justified .bradley-bullet-list > li {
+  text-align: justify !important;
+  text-justify: inter-word !important;
+  hyphens: auto !important;
+  -webkit-hyphens: auto !important;
+}
+
+/* Safely match <li> font size (15px) to .bradley-card-desc without affecting other pages */
+.bradley-page .bradley-card--justified .bradley-bullet-list > li {
+  font-size: 0.9375rem !important;
+  line-height: 1.6 !important;
+}
+
+.bradley-page .bradley-card--justified .bradley-card-actions {
+  margin-top: auto !important;
+  padding-top: 1rem !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  align-items: center !important;
+  width: 100% !important;
+}
+
+/* Optional: if you also want the last line of the intro/outro paragraphs centered, keep this */
+.bradley-page .bradley-card--justified .bradley-card-desc {
+  text-align-last: center !important;
+}
+
+.bradley-page .bradley-card--justified .bradley-card-actions {
+  margin-top: auto !important;
+  padding-top: 1rem !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  align-items: center !important;
+  width: 100% !important;
+}
+
+/* 5. Hardened Base & Gold Buttons (beats Edlio global <a> padding, colors & underlines) */
+.bradley-page a.bradley-btn,
+.bradley-page button.bradley-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 44px !important;
+  padding: 0.5rem 1rem !important;
+  border-radius: 0.5rem !important;
+  font-weight: 700 !important;
+  font-size: 0.875rem !important;
+  line-height: 1.25 !important;
+  text-decoration: none !important;
+}
+
+.bradley-page a.bradley-btn-gold,
+.bradley-page a.bradley-btn-gold:link,
+.bradley-page a.bradley-btn-gold:visited,
+.bradley-page button.bradley-btn-gold {
+  background-color: var(--color-bradley-gold) !important;
+  color: var(--color-bradley-blue) !important;
+  border: 2px solid var(--color-bradley-gold) !important;
+  text-decoration: none !important;
+}
+
+.bradley-page a.bradley-btn-gold:hover,
+.bradley-page a.bradley-btn-gold:focus-visible,
+.bradley-page button.bradley-btn-gold:hover,
+.bradley-page button.bradley-btn-gold:focus-visible {
+  background-color: var(--color-bradley-blue) !important;
+  color: #ffffff !important;
+  border-color: var(--color-bradley-blue) !important;
+  text-decoration: none !important;
+}
