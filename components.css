@@ -450,132 +450,134 @@
 }
 
 /* ==========================================================================
-   8. REUSABLE TIMELINE COMPONENTS
+   8. REUSABLE HORIZONTAL TIMELINE COMPONENTS (.bradley-timeline)
    ========================================================================== */
 .bradley-timeline {
   position: relative;
+  padding: 1.5rem 0.5rem 14rem;
 }
 
-.bradley-timeline-line {
-  position: absolute;
-  left: 1rem;
-  top: 0;
-  bottom: 0;
-  width: 4px;
-  background: #cbd5e1;
-  border-radius: 9999px;
-  overflow: hidden;
-}
-
-.bradley-timeline-progress {
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(
-    to bottom,
-    var(--color-bradley-gold),
-    var(--color-bradley-blue)
-  );
-}
-
-.bradley-timeline-list {
-  @apply m-0 list-none flex flex-col gap-5 p-0;
-}
-
-.bradley-timeline-item {
+.bradley-timeline-track {
   position: relative;
-  padding-left: 2rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
 }
 
-.bradley-timeline-marker {
+.bradley-timeline-track::before {
+  content: "";
   position: absolute;
-  left: 1rem;
-  top: 1.75rem;
-  width: 1rem;
-  height: 1rem;
-  border: 3px solid var(--color-bradley-blue);
-  background: #fff;
+  left: 0;
+  right: 0;
+  top: 11px;
+  height: 4px;
+  background-color: var(--color-bradley-blue);
+  opacity: 0.5;
   border-radius: 9999px;
-  transform: translateX(-50%);
-  box-shadow: 0 0 0 4px #fff;
+}
+
+.bradley-timeline-node {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* Bring the Hovered/focus node above to its neighbor */
+.bradley-timeline-node:hover,
+.bradley-timeline-node:focus-within {
+  z-index: 20;
+}
+
+.bradley-timeline-dot {
+  width: 22px;
+  height: 22px;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 9999px !important;
+  border: 4px solid var(--color-bradley-blue) !important;
+  background-color: #fff !important;
+  cursor: pointer !important;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.bradley-timeline-node:hover, .bradley-timeline-dot,
+.bradley-timeline-node:focus-within, .bradley-timeline-dot {
+  background-color: var(--color-bradley-gold) !important;
+  transform: scale(1.25) !important;
+  box-shadow: 0 0 0 4px rgba(245, 184, 0, 0.28) !important;
 }
 
 .bradley-timeline-year {
-  @apply m-0 text-xl font-bold text-bradley-blue leading-tight;
+  margin-top: 0.625rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-bradley-blue);
+  line-height: 1.2;
 }
 
-.bradley-timeline-card .bradley-card-body {
-  @apply gap-3;
-}
+/* HOVER FACT CARD */
+.bradley-timeline-card {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 50%;
+  width: 260px;
+  padding: 0.875rem 1rem;
+  background-color: #ffffff;
+  border: 2px solid var(--color-bradley-blue);
+  border-top: 4px solid var(--color-bradley-gold);
+  border-radius: var(--radius-bradley-card);
+  box-shadow: 0 10px 25px rgba(0, 51, 102, 0.14);
+  text-align: left;
 
-.bradley-timeline-card .bradley-callout {
-  @apply mb-0;
-}
-
-.bradley-timeline-card .bradley-callout-text {
-  @apply text-base;
-}
-
-.bradley-timeline.is-enhanced .bradley-timeline-progress {
-  height: 0%;
-}
-
-.bradley-timeline.is-enhanced .bradley-timeline-item {
+  /* Hidden by default */
   opacity: 0;
-  transform: translateY(14px);
-  transition:
-    opacity 0.45s ease,
-    transform 0.45s ease;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(-50%) translateY(6px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
 }
 
-.bradley-timeline.is-enhanced .bradley-timeline-item.is-visible {
+/* Small pointer arrow on top of the card */
+.bradley-timeline-card::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 7px;
+  border-style: solid;
+  border-color: transparent transparent var(--color-bradley-gold) transparent;
+}
+
+/* Reveal on hover OR keyboard focus/mobile tap */
+.bradley-timeline-node:hover .bradley-timeline-card,
+.bradley-timeline-node:focus-within .bradley-timeline-card {
   opacity: 1;
-  transform: translateY(0);
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
 }
 
-@media (min-width: 768px) {
-  .bradley-timeline-line {
-    left: 50%;
-    transform: translateX(-50%);
-  }
+.bradley-timeline-card-year {
+  margin: 0 0 0.35rem 0 !important;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-bradley-blue);
+  line-height: 1.2;
+}
 
-  .bradley-timeline-item {
-    width: 50%;
-    padding-left: 0;
-  }
-
-  .bradley-timeline-item::before {
-    content: "";
-    position: absolute;
-    top: 2rem;
-    width: 1.5rem;
-    border-top: 2px solid #cbd5e1;
-  }
-
-  .bradley-timeline-item:nth-child(odd) {
-    margin-right: 50%;
-    padding-right: 2rem;
-  }
-
-  .bradley-timeline-item:nth-child(odd)::before {
-    right: 0;
-  }
-
-  .bradley-timeline-item:nth-child(even) {
-    margin-left: 50%;
-    padding-left: 2rem;
-  }
-
-  .bradley-timeline-item:nth-child(even)::before {
-    left: 0;
-  }
-
-  .bradley-timeline-marker {
-    left: 100%;
-  }
-
-  .bradley-timeline-item:nth-child(even) .bradley-timeline-marker {
-    left: 0;
-  }
+.bradley-timeline-card-text {
+  margin: 0 !important;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #334155;
 }
 
 /* ==========================================================================
@@ -952,4 +954,363 @@
   color: #ffffff !important;
   border-color: var(--color-bradley-blue) !important;
   text-decoration: none !important;
+}
+
+/* ==========================================================================
+   12. HOLIDAY BANNER, CSS TREE & SNOW ANIMATION (Edlio-Hardened)
+   ========================================================================== */
+.bradley-page .bradley-holiday-banner {
+  position: relative !important;
+  overflow: hidden !important;
+  background-color: var(--color-bradley-blue) !important;
+  padding: 1.5rem 1rem !important;
+  border: 0 !important;
+  border-bottom: 4px solid var(--color-bradley-gold) !important;
+  text-align: center !important;
+}
+
+@media (min-width: 640px) {
+  .bradley-page .bradley-holiday-banner {
+    padding: 2.5rem 1.5rem !important;
+  }
+}
+
+.bradley-page .bradley-holiday-content {
+  position: relative;
+  z-index: 10;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 1rem !important;
+  max-width: 48rem;
+  margin: 0 auto !important;
+}
+
+@media (min-width: 640px) {
+  .bradley-page .bradley-holiday-content {
+    flex-direction: row !important;
+    gap: 1.5rem !important;
+  }
+}
+
+.bradley-page .bradley-holiday-copy {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 640px) {
+  .bradley-page .bradley-holiday-copy {
+    align-items: flex-start !important;
+    text-align: left !important;
+  }
+}
+
+/* Edlio aggressively overrides h2 and p tags — harden these */
+.bradley-page .bradley-holiday-banner .bradley-title {
+  margin: 0 !important;
+  padding: 0 !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+}
+
+.bradley-page .bradley-holiday-banner .bradley-subtitle {
+  margin: 0.5rem 0 0 0 !important;
+  padding: 0 !important;
+  color: #e2e8f0 !important;
+  line-height: 1.6 !important;
+}
+
+.bradley-page .bradley-holiday-from {
+  margin: 0.75rem 0 0 0 !important;
+  padding: 0 !important;
+  font-size: 0.875rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  color: var(--color-bradley-gold) !important;
+}
+
+/* Action Bar below the banner */
+.bradley-page .bradley-holiday-bar {
+  background-color: #f8fafc !important;
+  padding: 1rem !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.75rem !important;
+  text-align: center !important;
+}
+
+.bradley-page .bradley-holiday-bar-text {
+  margin: 0 !important;
+  padding: 0 !important;
+  color: var(--color-bradley-blue) !important;
+  font-weight: 700 !important;
+  line-height: 1.4 !important;
+}
+
+@media (min-width: 640px) {
+  .bradley-page .bradley-holiday-bar {
+    flex-direction: row !important;
+    padding: 1rem 1.5rem !important;
+    gap: 1rem !important;
+    text-align: left !important;
+  }
+}
+
+/* Simple Pure-CSS Christmas Tree */
+.bradley-tree {
+  @apply relative flex flex-col items-center justify-end flex-none w-24 pt-4;
+}
+
+.bradley-tree-star {
+  @apply block w-4 h-4 bg-bradley-gold mb-[-4px] relative z-10;
+  clip-path: polygon(
+    50% 0%, 61% 35%, 98% 35%, 68% 57%,
+    79% 91%, 50% 70%, 21% 91%, 32% 57%,
+    2% 35%, 39% 35%
+  );
+}
+
+.bradley-tree-tier {
+  @apply block w-0 h-0 border-solid border-transparent;
+}
+
+.bradley-tree-tier--top {
+  border-left-width: 20px;
+  border-right-width: 20px;
+  border-bottom: 24px solid #15803d;
+}
+
+.bradley-tree-tier--mid {
+  margin-top: -10px;
+  border-left-width: 28px;
+  border-right-width: 28px;
+  border-bottom: 30px solid #166534;
+}
+
+.bradley-tree-tier--base {
+  margin-top: -12px;
+  border-left-width: 36px;
+  border-right-width: 36px;
+  border-bottom: 36px solid #14532d;
+}
+
+.bradley-tree-trunk {
+  @apply block w-4 h-4 rounded-sm;
+  background-color: #78350f;
+}
+
+@media (max-width: 480px) {
+  .bradley-tree {
+    transform: scale(0.85);
+    margin: -0.5rem 0;
+  }
+}
+
+/* Lightweight Pure-CSS Snowfall Overlay (respects prefers-reduced-motion via .bradley-page) */
+.bradley-snow {
+  @apply absolute inset-0 overflow-hidden z-0;
+  pointer-events: none;
+}
+
+.bradley-snow::before,
+.bradley-snow::after {
+  content: "";
+  position: absolute;
+  inset: -200px 0 0 0;
+  background-repeat: repeat;
+}
+
+.bradley-snow::before {
+  opacity: 0.7;
+  background-size: 200px 200px;
+  background-image:
+    radial-gradient(2.5px 2.5px at 20px 30px, #ffffff 95%, transparent),
+    radial-gradient(2px 2px at 90px 70px, #ffffff 95%, transparent),
+    radial-gradient(3px 3px at 150px 140px, #ffffff 95%, transparent),
+    radial-gradient(2px 2px at 50px 170px, #ffffff 95%, transparent),
+    radial-gradient(2.5px 2.5px at 175px 40px, #ffffff 95%, transparent);
+  animation: bradley-snowfall 10s linear infinite;
+}
+
+.bradley-snow::after {
+  opacity: 0.45;
+  background-size: 260px 260px;
+  background-image:
+    radial-gradient(2px 2px at 40px 60px, #ffffff 95%, transparent),
+    radial-gradient(1.5px 1.5px at 130px 20px, #ffffff 95%, transparent),
+    radial-gradient(2.5px 2.5px at 210px 110px, #ffffff 95%, transparent),
+    radial-gradient(1.5px 1.5px at 80px 200px, #ffffff 95%, transparent),
+    radial-gradient(2px 2px at 230px 220px, #ffffff 95%, transparent);
+  animation: bradley-snowfall-slow 16s linear infinite;
+}
+
+@keyframes bradley-snowfall {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(18px, 200px, 0);
+  }
+}
+
+@keyframes bradley-snowfall-slow {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-18px, 260px, 0);
+  }
+}
+
+/* ==========================================================================
+   13. PURE-CSS 6-SLIDE ROTATING BANNER (No JS, Edlio-Hardened)
+   ========================================================================== */
+.bradley-page:has(.bradley-banner-slider) {
+  border-radius: 0 !important;
+}
+
+.bradley-page .bradley-banner-slider {
+  position: relative !important;
+  width: 100% !important;
+  min-height: 220px !important;
+  overflow: hidden !important;
+  background-color: var(--color-bradley-blue) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+
+@media (min-width: 640px) {
+  .bradley-page .bradley-banner-slider {
+    min-height: 300px !important;
+  }
+}
+
+.bradley-page .bradley-banner-slide {
+  position: absolute !important;
+  inset: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 1.5rem 1rem !important;
+  text-align: center !important;
+  color: #ffffff !important;
+  opacity: 0;
+  z-index: 0;
+  pointer-events: none;
+  animation: bradley-banner-fade 24s ease-in-out infinite;
+}
+
+/* Fallback so Slide 1 still shows if reduced motion disables animations */
+.bradley-page .bradley-banner-slide:first-child {
+  opacity: 1;
+  z-index: 1;
+  pointer-events: auto;
+}
+
+/* Pause rotation on hover so families can read or click */
+.bradley-page .bradley-banner-slider:hover .bradley-banner-slide {
+  animation-play-state: paused !important;
+}
+
+/* 6 Placeholder Background Colors + Staggered 4s Timing (24s total loop) */
+.bradley-page .bradley-banner-slide--1 {
+  background-color: var(--color-bradley-blue) !important; /* Bradley Blue */
+  animation-delay: -0.72s;
+}
+
+.bradley-page .bradley-banner-slide--2 {
+  background-color: #0f766e !important; /* Deep Teal */
+  animation-delay: 3.28s;
+}
+
+.bradley-page .bradley-banner-slide--3 {
+  background-color: #15803d !important; /* Forest Green */
+  animation-delay: 7.28s;
+}
+
+.bradley-page .bradley-banner-slide--4 {
+  background-color: #991b1b !important; /* Crimson Red */
+  animation-delay: 11.28s;
+}
+
+.bradley-page .bradley-banner-slide--5 {
+  background-color: #5b21b6 !important; /* Royal Purple */
+  animation-delay: 15.28s;
+}
+
+.bradley-page .bradley-banner-slide--6 {
+  background-color: #1e293b !important; /* Slate Navy */
+  animation-delay: 19.28s;
+}
+
+.bradley-page .bradley-banner-slide-title {
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: 1.5rem !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+  line-height: 1.25 !important;
+}
+
+.bradley-page .bradley-banner-slide-text {
+  margin: 0.5rem 0 0 0 !important;
+  padding: 0 !important;
+  max-width: 40rem;
+  font-size: 1rem !important;
+  color: #f1f5f9 !important;
+  line-height: 1.5 !important;
+}
+
+@media (min-width: 640px) {
+  .bradley-page .bradley-banner-slide-title {
+    font-size: 2rem !important;
+  }
+}
+
+@keyframes bradley-banner-fade {
+  0% {
+    opacity: 0;
+    z-index: 2;
+    pointer-events: none;
+  }
+  3% {
+    opacity: 1;
+    z-index: 2;
+    pointer-events: auto;
+  }
+  16.66% {
+    opacity: 1;
+    z-index: 2;
+    pointer-events: auto;
+  }
+  16.67% {
+    opacity: 1;
+    z-index: 1;
+    pointer-events: none;
+  }
+  19.67% {
+    opacity: 1;
+    z-index: 1;
+    pointer-events: none;
+  }
+  19.68% {
+    opacity: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+  100% {
+    opacity: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
 }
